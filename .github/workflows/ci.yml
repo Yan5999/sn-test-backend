@@ -80,7 +80,8 @@ jobs:
 
       # DevSecOps: образ с критическими уязвимостями (у которых есть фикс) не уходит в registry
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        # Закреплено по SHA (v0.36.0): после атаки на trivy-action в марте 2026 теги нельзя считать неизменяемыми
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: ${{ steps.meta.outputs.image }}:${{ github.sha }}
           format: table
